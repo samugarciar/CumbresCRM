@@ -106,7 +106,7 @@ function accion(r: Renglon): { texto: string; href: string } | null {
 
 /** Una pista corta debajo del detalle cuando la acción no se hace aquí. */
 function pista(r: Renglon): string | null {
-  if (r.tipo === 'visita_sin_cerrar') return 'Márcala como realizada o cancelada en Citas de la plataforma.';
+  if (r.tipo === 'visita_sin_cerrar') return 'Su asesora la marca en Mis visitas: sí fue o no fue.';
   if (r.tipo === 'tarea_plataforma') return 'Se resuelve en la plataforma de inventario.';
   if (r.tipo === 'gestion_envio_masivo') return 'Llámalas o escríbeles por otro lado y márcalas en el envío.';
   return null;

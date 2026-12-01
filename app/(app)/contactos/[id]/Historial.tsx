@@ -61,12 +61,13 @@ const ASPECTO: Record<
   visita_agendada: { icono: CalendarClock, etiqueta: 'Visita agendada', clase: 'bg-primary/10 text-primary' },
   visita_realizada: { icono: CalendarCheck, etiqueta: 'Visita realizada', clase: 'bg-primary/10 text-primary' },
   visita_cancelada: { icono: CalendarX, etiqueta: 'Visita cancelada', clase: 'bg-destructive/10 text-destructive' },
+  visita_no_asistio: { icono: CalendarX, etiqueta: 'No fue a la visita', clase: 'bg-muted text-muted-foreground' },
   solicitud_apertura: { icono: CalendarClock, etiqueta: 'Pidió un horario', clase: 'bg-primary/10 text-primary' },
   sistema: { icono: MessageSquare, etiqueta: 'Sistema', clase: 'bg-muted text-muted-foreground' },
 };
 
 const MENSAJES = ['mensaje_entrante', 'mensaje_saliente'];
-const VISITAS = ['visita_agendada', 'visita_realizada', 'visita_cancelada', 'solicitud_apertura'];
+const VISITAS = ['visita_agendada', 'visita_realizada', 'visita_cancelada', 'visita_no_asistio', 'solicitud_apertura'];
 const NOTAS = ['nota', 'llamada'];
 
 type Vista = 'conversacion' | 'todo' | 'visitas' | 'notas';

@@ -1584,6 +1584,32 @@ export type Database = {
         }
         Relationships: []
       }
+      v_visitas: {
+        Row: {
+          alcance: string | null
+          asesor_id: string | null
+          cliente_nombre: string | null
+          cliente_telefono: string | null
+          confirmada_at: string | null
+          contacto_id: string | null
+          estado: string | null
+          fecha: string | null
+          hora_fin: string | null
+          hora_inicio: string | null
+          id: string | null
+          inmobiliaria_id: string | null
+          inmueble_barrio: string | null
+          inmueble_ciudad: string | null
+          inmueble_id: string | null
+          inmueble_titulo: string | null
+          oportunidad_estado: string | null
+          oportunidad_etapa: string | null
+          oportunidad_id: string | null
+          telefono_e164: string | null
+          unidad: string | null
+        }
+        Relationships: []
+      }
       v_citas: {
         Row: {
           alcance: string | null
@@ -2198,6 +2224,28 @@ export type Database = {
           p_frecuencia_dias: number
         }
         Returns: string
+      }
+      retroceder_visita: { Args: { p_contacto_id: string }; Returns: boolean }
+      seguimiento_visitas: {
+        Args: { p_todas?: boolean }
+        Returns: {
+          asesor_id: string
+          asesor_nombre: string
+          cita_id: string
+          contacto_id: string
+          es_mia: boolean
+          fase: string
+          fase_at: string
+          inmueble_barrio: string
+          inmueble_ciudad: string
+          inmueble_id: string
+          inmueble_titulo: string
+          nombre: string
+          oportunidad_id: string
+          telefono_e164: string
+          visita_at: string
+          visita_fecha: string
+        }[]
       }
       mover_etapa: {
         Args: { p_etapa: string; p_motivo?: string; p_oportunidad_id: string }
@@ -4066,6 +4114,8 @@ export type Database = {
         Args: { p_conversacion_id: string }
         Returns: undefined
       }
+      desmarcar_cita: { Args: { p_cita_id: string }; Returns: Json }
+      marcar_cita_no_asistio: { Args: { p_cita_id: string }; Returns: Json }
       marcar_cita_realizada: { Args: { p_cita_id: string }; Returns: Json }
       resolver_inmuebles_por_texto: {
         Args: { p_texto: string; p_tipo_transaccion?: string }

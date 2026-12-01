@@ -23,13 +23,15 @@ import {
  * (redirección abierta). Se resuelve contra el origen propio y se compara.
  */
 function destinoSeguro(siguiente: string | null): string {
-  if (!siguiente) return '/mi-dia';
+  // Sin destino pedido se va a la raíz: proxy.ts decide ahí entre Mi día y
+  // la vista del celular, que es quien conoce el dispositivo.
+  if (!siguiente) return '/';
   try {
     const url = new URL(siguiente, window.location.origin);
-    if (url.origin !== window.location.origin) return '/mi-dia';
+    if (url.origin !== window.location.origin) return '/';
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
-    return '/mi-dia';
+    return '/';
   }
 }
 

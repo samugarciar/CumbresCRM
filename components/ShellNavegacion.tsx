@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Sun,
+  CalendarCheck,
   Kanban,
   Sparkles,
   Flame,
@@ -64,6 +65,14 @@ const GRUPOS_NAV: GrupoNav[] = [
         etiqueta: 'Mi día',
         icono: Sun,
         descripcion: 'Prioridades y tareas de hoy',
+      },
+      {
+        // La vista mínima del celular: fuera de este menú a propósito, con
+        // sus dos pestañas. Desde aquí se entra a mano.
+        href: '/m/visitas',
+        etiqueta: 'Mis visitas',
+        icono: CalendarCheck,
+        descripcion: 'Quién fue, quién entregó papeles y quién firmó',
       },
       {
         href: '/contactos',

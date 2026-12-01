@@ -61,6 +61,7 @@ INSERT INTO lista_blanca (firma) VALUES
   ('crm.marcar_opt_out(uuid, text)'),
   ('crm.mi_dia(int, uuid)'),
   ('crm.mover_etapa(uuid, text, text)'),
+  ('crm.seguimiento_visitas(boolean)'),        -- la vista móvil de asesores (1 dic)
   ('crm.pendientes_gestion_envio(uuid)'),
   ('crm.reactivables(int, int, int)'),
   ('crm.reactivables_total(int)'),
