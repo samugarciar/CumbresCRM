@@ -95,6 +95,8 @@ INSERT INTO lista_blanca (firma) VALUES
   ('crm.ventana_escalamiento()'),
   ('crm.ventana_relevo()'),
   ('crm.ventana_silencio_escalamiento()'),
+  ('crm.tope_reciclaje_por_persona()'),        -- candidatos_reciclaje (1 dic)
+  ('crm.ventana_tope_reciclaje()'),
 
   -- Lo que Postgres evalúa con el rol del usuario sin que nadie lo llame
   ('crm.variables_desconocidas(text)'),       -- el CHECK de crm.plantillas
@@ -108,6 +110,8 @@ INSERT INTO lista_blanca (firma) VALUES
   ('crm.identidades_de_conversacion(text, text, text)'),
   ('crm.hueco_variable(text)'),
   ('crm.rellenar_cuerpo(text, jsonb)'),
+  ('crm.nombre_para_saludo(text)'),           -- candidatos_reciclaje (1 dic)
+  ('crm.parece_respuesta_automatica(text)'),
 
   -- SECURITY INVOKER sin pantalla todavía: manda la RLS
   ('crm.marcar_envio_visto(uuid)'),
