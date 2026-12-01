@@ -30,21 +30,18 @@ export default async function LayoutMovil({ children }: { children: React.ReactN
     .rpc('seguimiento_visitas', { p_todas: false });
   const pendientes = (seguimiento ?? []).filter((s) => s.fase !== 'firmo').length;
 
-  // Captaciones vive en la plataforma. Desde el 1 dic 2026 deja entrar a
-  // administradores y asesores (su migración
-  // 2026-12-01_captaciones_para_asesores.sql y el cambio en sus acciones):
-  // tiene que estar publicado allá antes que esto, o a una asesora el
-  // enlace la devuelve al inicio.
+  // Registrar un inmueble (ficha y fotos) se hace en la plataforma, en
+  // /inmuebles?action=captar: es el trabajo de calle de las asesoras, y ese
+  // formulario ya les deja entrar y ya está pensado para el celular. Aquí
+  // solo va el enlace. (El 1 dic se enlazó por error a /captaciones, que es
+  // otra cosa: contactar a quienes anuncian.)
   const plataforma = process.env.PLATAFORMA_URL?.replace(/\/$/, '');
-  const captaciones =
-    plataforma && (perfil?.rol === 'admin' || perfil?.rol === 'asesor')
-      ? `${plataforma}/captaciones`
-      : null;
+  const subirInmueble = plataforma ? `${plataforma}/inmuebles?action=captar` : null;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background">
       <div className="flex flex-1 flex-col pb-24">{children}</div>
-      <NavMovil pendientes={pendientes} captaciones={captaciones} />
+      <NavMovil pendientes={pendientes} subirInmueble={subirInmueble} />
     </div>
   );
 }

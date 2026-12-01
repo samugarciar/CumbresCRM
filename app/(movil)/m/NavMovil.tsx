@@ -2,15 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CalendarCheck, House, TrendingUp } from 'lucide-react';
+import { CalendarCheck, HousePlus, TrendingUp } from 'lucide-react';
 
-/** Las pestañas de abajo. Captaciones abre la plataforma, por eso es un <a>. */
+/** Las pestañas de abajo. «Subir inmueble» abre la plataforma, por eso es un <a>. */
 export function NavMovil({
   pendientes,
-  captaciones,
+  subirInmueble,
 }: {
   pendientes: number;
-  captaciones: string | null;
+  subirInmueble: string | null;
 }) {
   const ruta = usePathname();
   const enVisitas = ruta.startsWith('/m/visitas');
@@ -49,10 +49,10 @@ export function NavMovil({
           </span>
           Seguimiento
         </Link>
-        {captaciones && (
-          <a href={captaciones} className={`${base} text-muted-foreground`}>
-            <House className="size-[22px]" aria-hidden="true" />
-            Captaciones
+        {subirInmueble && (
+          <a href={subirInmueble} className={`${base} text-muted-foreground`}>
+            <HousePlus className="size-[22px]" aria-hidden="true" />
+            Subir inmueble
           </a>
         )}
       </div>
