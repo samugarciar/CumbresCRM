@@ -25,16 +25,16 @@ SELECT plan(32);
 -- ---------------------------------------------------------------------
 SELECT results_eq(
   $q$SELECT crm.nombre_para_saludo(n) FROM (VALUES
-      ('Ana María'), ('😊Nubia☺️'), ('DANIEL$$'), ('juana🌻'), ('Dra. María'),
-      ('🌺 Lucía'), ('ANA'), ('maría-josé'), ('álvaro'), ('Fe’')) AS v(n)$q$,
-  ARRAY['Ana', 'Nubia', 'Daniel', 'Juana', 'María', 'Lucía', 'Ana', 'María-José', 'Álvaro', 'Fe'],
+      ('Ana María'), ('😊Marta☺️'), ('RAÚL$$'), ('carla🌻'), ('Dra. María'),
+      ('🌺 Lucía'), ('ANA'), ('maría-josé'), ('álvaro'), ('Bo’')) AS v(n)$q$,
+  ARRAY['Ana', 'Marta', 'Raúl', 'Carla', 'María', 'Lucía', 'Ana', 'María-José', 'Álvaro', 'Bo'],
   'Saca la primera palabra que es un nombre, sin emojis ni signos y con mayúscula inicial');
 
 SELECT is(
   (SELECT count(*)::int FROM (VALUES
-      ('🔥😈'), ('.'), (':3'), ('Dra.'), ('claudiasolay20@gmail.com'), ('luzposada045'),
-      ('Godie_bodyart'), ('G.G.'), ('K''A'), ('K,K,K,M,A❤️😍Mis'), ('MP🩶'), ('⚖️🤝NPH'),
-      ('S.p.m/.$.&'), (''), (NULL)) AS v(n)
+      ('🌵🎈'), ('.'), (':3'), ('Dra.'), ('persona.prueba@ejemplo.com'), ('usuario1990'),
+      ('tienda_ejemplo'), ('A.B.'), ('L''M'), ('X,Y,Z❤️😍Hola'), ('TQ🩶'), ('⚖️🤝NPQ'),
+      ('Q.r.t/.$.&'), (''), (NULL)) AS v(n)
     WHERE crm.nombre_para_saludo(n) IS NULL),
   15,
   'Emojis, signos, títulos solos, correos, usuarios, iniciales o vacío: no hay nombre');
@@ -44,8 +44,8 @@ SELECT is(
 -- ---------------------------------------------------------------------
 SELECT is(
   (SELECT count(*)::int FROM (VALUES
-      ('Hola🙋🏻 , Gracias por comunicarte con godie_bodyart bodypiercer profesional.'),
-      ('Gracias por comunicarte con Tienda La Cajita Feliz. ¿Cómo podemos ayudarte?'),
+      ('Hola🙋🏻 , Gracias por comunicarte con Estudio Ejemplo. Indícanos tu consulta.'),
+      ('Gracias por comunicarte con Panadería Ejemplo. ¿Cómo podemos ayudarte?'),
       ('Estamos fuera de horario, te responderemos mañana.'),
       ('Bienvenido a Ferretería El Tornillo'),
       ('Este es un mensaje automático.')) AS v(t)
@@ -55,9 +55,9 @@ SELECT is(
 
 SELECT is(
   (SELECT count(*)::int FROM (VALUES
-      ('Gracias'), ('Buenos días'), ('ok gracias'), ('Muchas gracias. Ya conseguimos casa.'),
-      ('No, muchas gracias, estoy buscando sobre el sector de Buenos Aires'),
-      ('Hola, me interesa el código 2026216'), (NULL)) AS v(t)
+      ('Gracias'), ('Buenos días'), ('ok gracias'), ('Muchas gracias, ya encontramos dónde vivir.'),
+      ('No gracias, estoy buscando por otro sector'),
+      ('Hola, me interesa el código 1234567'), (NULL)) AS v(t)
     WHERE crm.parece_respuesta_automatica(t)),
   0,
   'Y no confunde a una persona que contesta');
@@ -79,15 +79,15 @@ VALUES
    'marketing', 'aprobada', 'retomar_conversacion', '312000000000063');
 
 INSERT INTO crm.contactos (id, inmobiliaria_id, nombre, telefono_e164) VALUES
-  ('c0630000-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', '🔥😈',  '+573006300001'),
-  ('c0630000-0000-0000-0000-000000000002', '11111111-1111-1111-1111-111111111111', 'Adry🥰', '+573006300002'),
+  ('c0630000-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', '🌵🎈',  '+573006300001'),
+  ('c0630000-0000-0000-0000-000000000002', '11111111-1111-1111-1111-111111111111', 'Cami🥰', '+573006300002'),
   ('c0630000-0000-0000-0000-000000000003', '11111111-1111-1111-1111-111111111111', 'Pedro', '+573006300003'),
   ('c0630000-0000-0000-0000-000000000004', '11111111-1111-1111-1111-111111111111', 'Rosa',  '+573006300004'),
   ('c0630000-0000-0000-0000-000000000005', '11111111-1111-1111-1111-111111111111', 'Sofía', '+573006300005'),
   ('c0630000-0000-0000-0000-000000000006', '11111111-1111-1111-1111-111111111111', 'Tomás', '+573006300006');
 
 -- Todas: escribieron y el bot les contestó hace más de un día (horas antes
--- de T: entrante, saliente). Adry es la más vieja, para que salga primero.
+-- de T: entrante, saliente). Cami es la más vieja, para que salga primero.
 INSERT INTO crm.actividades (inmobiliaria_id, tipo, origen, contacto_id, cuerpo, ocurrido_at, wa_phone_number_id)
 SELECT '11111111-1111-1111-1111-111111111111', x.tipo, x.origen, x.contacto::uuid, x.cuerpo,
        (SELECT v FROM t) - make_interval(secs => x.segundos), '312000000000063'
@@ -144,8 +144,8 @@ SELECT crm.configurar_reciclador('11630000-0000-0000-0000-000000000001', true, t
 SELECT results_eq(
   $$SELECT nombre FROM crm.candidatos_reciclaje('11630000-0000-0000-0000-000000000001',
       '2026-11-18 15:00:00+00') ORDER BY nombre$$,
-  ARRAY['Adry🥰', 'Tomás'],
-  'En T: Adry y Tomás. Fuera «🔥😈» (sin nombre usable), Sofía (tope del mes) y Pedro y Rosa (plantilla hace 5 h)');
+  ARRAY['Cami🥰', 'Tomás'],
+  'En T: Cami y Tomás. Fuera «🌵🎈» (sin nombre usable), Sofía (tope del mes) y Pedro y Rosa (plantilla hace 5 h)');
 
 SELECT is(
   (SELECT intento FROM crm.candidatos_reciclaje('11630000-0000-0000-0000-000000000001',
@@ -189,8 +189,8 @@ SELECT is(crm.despachar_reciclaje('2026-11-19 13:00:30+00'), 1,
 SELECT is(
   (SELECT cuerpo FROM crm.reciclador_intentos
     WHERE contacto_id = 'c0630000-0000-0000-0000-000000000002'),
-  'Hola Adry, ¿sigues buscando inmueble?',
-  'Sale primero Adry (el silencio más viejo) y la saluda sin el emoji');
+  'Hola Cami, ¿sigues buscando inmueble?',
+  'Sale primero Cami (el silencio más viejo) y la saluda sin el emoji');
 SELECT is(crm.despachar_reciclaje('2026-11-19 13:05:00+00'), 0,
   'A las 8:05 todavía no le toca otro');
 SELECT is(crm.despachar_reciclaje('2026-11-19 15:00:00+00'), 1,
@@ -223,7 +223,7 @@ SELECT is(crm.despachar_reciclaje('2026-11-22 15:00:00+00'), 0, 'Un domingo no s
 SELECT ok(
   NOT EXISTS (SELECT 1 FROM crm.reciclador_intentos
                WHERE contacto_id = 'c0630000-0000-0000-0000-000000000001'),
-  'A «🔥😈» nunca se le escribió');
+  'A «🌵🎈» nunca se le escribió');
 
 -- ---------------------------------------------------------------------
 -- 5 · La pantalla: un contestador no es «respondió»

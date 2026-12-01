@@ -10,7 +10,7 @@
 --      quien seguía esperando, daba por atendidos a escalados que nadie
 --      había visto (7 casos) e inflaba «atendidas por humano».
 --   2. 58 de 300 saludos llevaban como nombre lo que la persona puso en
---      su perfil de WhatsApp: «Hola! 🔥😈», «Hola! .», un correo.
+--      su perfil de WhatsApp: «Hola! 🌵🎈», «Hola! .», un correo.
 --   3. Los contestadores automáticos de negocios («Gracias por
 --      comunicarte con…») contestan cada plantilla: el conteo volvía a
 --      cero y se les reciclaba sin fin. Además contaban como «respondió».
@@ -60,16 +60,16 @@ BEGIN
     -- Solo emojis o signos («🌺», «..»): se mira la palabra siguiente.
     CONTINUE WHEN v_tok !~ '[[:alpha:]]';
 
-    -- Un correo o un usuario («luzposada045», «Godie_bodyart») no es un nombre.
+    -- Un correo o un usuario («usuario1990», «tienda_ejemplo») no es un nombre.
     IF v_tok ~ '[0-9@_]' THEN
       RETURN NULL;
     END IF;
 
-    -- Sin los emojis y signos de los bordes: «😊Nubia☺️», «DANIEL$$», «Yepes.».
+    -- Sin los emojis y signos de los bordes: «😊Marta☺️», «RAÚL$$», «Gómez.».
     v_pal := regexp_replace(v_tok, '^[^[:alpha:]]+|[^[:alpha:]]+$', '', 'g');
 
     -- Lo que queda tiene que ser una palabra (se admite «María-José»):
-    -- «G.G.», «K'A» o «K,K,K,M,A❤️Mis» no lo son.
+    -- «A.B.», «L'M» o «X,Y,Z❤️Hola» no lo son.
     IF v_pal !~ '^[[:alpha:]]+(-[[:alpha:]]+)?$' THEN
       RETURN NULL;
     END IF;
@@ -78,7 +78,7 @@ BEGIN
     CONTINUE WHEN lower(v_pal) IN ('dr', 'dra', 'sr', 'sra', 'srta', 'psc', 'ing', 'lic',
                                    'arq', 'abg', 'doc', 'prof', 'don', 'doña');
 
-    -- Una letra sola, o unas iniciales sin vocales («MP», «NPH»).
+    -- Una letra sola, o unas iniciales sin vocales («TQ», «NPQ»).
     IF length(v_pal) < 2 OR v_pal !~* '[aeiouyáéíóúü]' THEN
       RETURN NULL;
     END IF;
@@ -168,7 +168,7 @@ AS $cand$
            l.inmobiliaria_id, l.wa_phone_number_id AS pnid,
            -- Si la plantilla dice {{nombre}}, quien no tiene un nombre usable
            -- no entra: Meta rechaza una variable vacía y un «Hola ,» o un
-           -- «Hola 🔥😈» es peor que nada.
+           -- «Hola 🌵🎈» es peor que nada.
            COALESCE(p.cuerpo ~ '\{\{\s*nombre\s*\}\}', false) AS pide_nombre
       FROM crm.reciclador_config r
       JOIN crm.lineas l ON l.id = r.linea_id
