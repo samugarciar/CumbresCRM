@@ -38,13 +38,15 @@ VALUES
    'Nunca pidió asesor', '+573006200008', true, NULL, NULL);
 
 -- Todas escribieron hace 7 horas y el bot les contestó un minuto después
--- (la promesa de un asesor). La 6, lo mismo pero el 20 de noviembre.
+-- (la promesa de un asesor). La 6, lo mismo pero el 27 de noviembre:
+-- después del primer corte (24 nov) y antes del vigente (30 nov,
+-- 20261201160001).
 INSERT INTO crm.actividades
   (inmobiliaria_id, tipo, origen, contacto_id, cuerpo, ocurrido_at)
 SELECT '11111111-1111-1111-1111-111111111111', 'mensaje_entrante', 'humano', c.id,
        'Quiero hablar con un asesor',
        CASE WHEN c.telefono_e164 = '+573006200006'
-            THEN timestamptz '2026-11-20 10:00:00-05'
+            THEN timestamptz '2026-11-27 10:00:00-05'
             ELSE now() - interval '7 hours' END
   FROM crm.contactos c
  WHERE c.telefono_e164 LIKE '+57300620000%';
@@ -54,7 +56,7 @@ INSERT INTO crm.actividades
 SELECT '11111111-1111-1111-1111-111111111111', 'mensaje_saliente', 'agente_ia', c.id,
        'Un asesor te contactará por este mismo chat',
        CASE WHEN c.telefono_e164 = '+573006200006'
-            THEN timestamptz '2026-11-20 10:01:00-05'
+            THEN timestamptz '2026-11-27 10:01:00-05'
             ELSE now() - interval '7 hours' + interval '1 minute' END
   FROM crm.contactos c
  WHERE c.telefono_e164 LIKE '+57300620000%';
@@ -73,7 +75,7 @@ UPDATE crm.oportunidades o
    SET created_at  = timestamptz '2026-11-01 00:00:00-05',
        escalado_at = CASE c.telefono_e164
                        WHEN '+573006200008' THEN NULL
-                       WHEN '+573006200006' THEN timestamptz '2026-11-20 10:01:05-05'
+                       WHEN '+573006200006' THEN timestamptz '2026-11-27 10:01:05-05'
                        ELSE now() - interval '7 hours' + interval '65 seconds' END
   FROM crm.contactos c
  WHERE c.id = o.contacto_id AND c.telefono_e164 LIKE '+57300620000%';
@@ -155,7 +157,7 @@ SELECT is(pg_temp.las_tres('e6200005-0000-0000-0000-000000000005'),
 -- --- Lo que no entra --------------------------------------------------------
 SELECT is(pg_temp.las_tres('e6200006-0000-0000-0000-000000000006'),
   'bandeja=f filtro=f ficha=f',
-  'Un pedido anterior al 24 nov 2026 no despierta: el histórico no entra de golpe');
+  'Un pedido anterior al 30 nov 2026 no queda pendiente: lo más viejo ya no se persigue');
 
 SELECT is(pg_temp.las_tres('e6200008-0000-0000-0000-000000000008'),
   'bandeja=f filtro=f ficha=f',
