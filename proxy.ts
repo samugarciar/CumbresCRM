@@ -37,11 +37,11 @@ export async function proxy(request: NextRequest) {
   const ruta = request.nextUrl.pathname;
 
   // Desde un celular se entra por /m, que manda a las asesoras a su vista
-  // mínima (visitas y seguimiento) y al resto a Mi día. Aquí no se consulta
+  // mínima (visitas y seguimiento) y al resto a la Bandeja. Aquí no se consulta
   // el rol: el proxy corre en cada petición y eso sería una consulta más
   // por petición para decidir una sola redirección.
   const enCelular = /Android|iPhone|iPod|Mobile/i.test(request.headers.get('user-agent') ?? '');
-  const inicio = enCelular ? '/m' : '/mi-dia';
+  const inicio = enCelular ? '/m' : '/contactos';
 
   if (ruta === '/') {
     return NextResponse.redirect(new URL(user ? inicio : '/login', request.url));

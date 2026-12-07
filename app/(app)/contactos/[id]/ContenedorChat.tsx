@@ -14,7 +14,7 @@ const CERCA_DEL_FONDO = 80;
  * - Cuando llega uno (ChatEnVivo hace router.refresh y React cambia lo de
  *   dentro), baja solo si quien mira ya estaba abajo: si subió a leer algo
  *   viejo, no se le arrastra.
- * - Lleva el id «escribir»: «Responder» en Mi día y en Coincidencias enlaza a
+ * - Lleva el id «escribir»: «Responder» en Coincidencias enlaza a
  *   /contactos/<id>#escribir, y al llegar así se pone el foco en la caja.
  *
  * La altura se mide en vez de adivinarse con CSS: la cabecera de la ficha

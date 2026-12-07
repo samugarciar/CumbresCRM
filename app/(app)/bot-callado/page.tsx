@@ -29,11 +29,9 @@ const MOTIVO: Record<string, string> = {
 /**
  * Todas las conversaciones con el bot callado (decisión 25).
  *
- * No es un aviso: los avisos están en «Mi día», que ya grita por los
- * escalados que nadie atendió. Esto es el sitio donde mirar el resto —el
- * manual, el relevo, el escalado que alguien atendió y por eso ya no
- * caduca— para que ninguno se quede callado para siempre sin que nadie lo
- * note. Arriba van los que NO vuelven solos, que son los que se pudren.
+ * Es el sitio donde mirar el bot callado —el escalado, el manual, el
+ * relevo, el escalado que alguien atendió y por eso ya no caduca— para que
+ * ninguno se quede callado para siempre sin que nadie lo note. Arriba van los que NO vuelven solos, que son los que se pudren.
  *
  * Lo que no dice es «sin responder»: las asesoras contestan en Kommo y el
  * CRM no lo ve. Dice cuándo escribió la persona, y si fue después de que

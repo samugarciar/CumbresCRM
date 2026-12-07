@@ -23,6 +23,13 @@ const nextConfig: NextConfig = {
     },
   },
 
+  // Mi día se quitó el 7 dic: quien la tenga guardada cae en la raíz, y
+  // ahí proxy.ts decide entre la Bandeja y la vista del celular.
+  // Temporal (307), por si algún día vuelve una página con ese nombre.
+  redirects() {
+    return [{ source: '/mi-dia', destination: '/', permanent: false }];
+  },
+
   // Un CRM con datos de clientes no se mete en un iframe ajeno ni sale en
   // un buscador. Ver node_modules/next/dist/docs/01-app/03-api-reference/
   // 05-config/01-next-config-js/headers.md

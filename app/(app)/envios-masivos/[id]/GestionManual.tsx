@@ -14,8 +14,7 @@ import { desmarcarGestionManual, marcarGestionManual } from '../acciones';
 /**
  * Las personas a las que el envío no les llegó: sin número, número
  * inválido, sin datos, falló, sin confirmar o sin entregar en 24 horas.
- * Alguien las llama o les escribe por otro lado y las marca aquí. Quien
- * lanzó el envío las tiene en Mi día hasta que no quede ninguna.
+ * Alguien las llama o les escribe por otro lado y las marca aquí.
  */
 export function GestionManual({
   envioId,
@@ -69,7 +68,7 @@ export function GestionManual({
           <h2 className="text-sm font-semibold">Gestión manual</h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
             A estas personas el mensaje no se les pudo mandar o no les llegó. Llámalas o escríbeles por otro lado y
-            márcalas cuando estén gestionadas. Quien lanzó el envío las tiene en Mi día hasta que no quede ninguna.
+            márcalas cuando estén gestionadas.
           </p>
         </div>
         {filas.length > 0 && (

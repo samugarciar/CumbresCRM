@@ -261,7 +261,6 @@ export async function marcarGestionManual(
   if (error) return { ok: false, error: errorLegible(error, 'No se pudo marcar como gestionada.') };
 
   revalidatePath(`/envios-masivos/${v.data.envioId}`);
-  revalidatePath('/mi-dia');
   return { ok: true };
 }
 
@@ -276,6 +275,5 @@ export async function desmarcarGestionManual(envioId: string, destinatarioId: st
   if (error) return { ok: false, error: errorLegible(error, 'No se pudo deshacer.') };
 
   revalidatePath(`/envios-masivos/${v.data.envioId}`);
-  revalidatePath('/mi-dia');
   return { ok: true };
 }

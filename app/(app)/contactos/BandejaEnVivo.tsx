@@ -11,7 +11,7 @@ import { createClient } from '@/lib/supabase/client';
 const AGRUPAR_MS = 2000;
 
 /**
- * Mantiene la bandeja (y Mi día) al día mientras están abiertas. No pinta
+ * Mantiene la bandeja al día mientras están abiertas. No pinta
  * nada.
  *
  * Escucha por Realtime los mensajes ENTRANTES nuevos —los de cualquier

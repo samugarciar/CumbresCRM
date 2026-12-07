@@ -30,5 +30,5 @@ export async function GET() {
     redirect('/login?aviso=desactivado');
   }
 
-  redirect('/mi-dia');
+  redirect('/');
 }

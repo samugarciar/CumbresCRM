@@ -14,7 +14,6 @@ import { MarcarLeido } from './MarcarLeido';
 import { ChatEnVivo } from './ChatEnVivo';
 import { Recomendaciones, type Recomendable } from './Recomendaciones';
 import type { PlantillaResumen } from './UsarPlantilla';
-import { TareaNueva } from '@/app/(app)/mi-dia/TareaNueva';
 import { lineaDeEnvio } from './lineaDeEnvio';
 import { CasosYEmbudos, type OportunidadContacto, type EtapaConfig } from './CasosYEmbudos';
 import { ContenedorChat } from './ContenedorChat';
@@ -224,8 +223,6 @@ export default async function FichaContacto({
             </p>
           </div>
         </div>
-
-        <TareaNueva contactoId={contacto.id} nombre={contacto.nombre} />
       </header>
 
       {/* Escritorio: datos a la izquierda, conversación a la derecha.

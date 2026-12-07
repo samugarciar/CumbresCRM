@@ -4,7 +4,6 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Sun,
   CalendarCheck,
   Kanban,
   Sparkles,
@@ -60,12 +59,6 @@ const GRUPOS_NAV: GrupoNav[] = [
   {
     titulo: 'Operación',
     elementos: [
-      {
-        href: '/mi-dia',
-        etiqueta: 'Mi día',
-        icono: Sun,
-        descripcion: 'Prioridades y tareas de hoy',
-      },
       {
         // La vista mínima del celular: fuera de este menú a propósito, con
         // sus dos pestañas. Desde aquí se entra a mano.
@@ -185,7 +178,7 @@ export function ShellNavegacion({
 
   function coincide(href: string) {
     if (pathname === href) return true;
-    if (href !== '/mi-dia' && pathname.startsWith(href + '/')) return true;
+    if (pathname.startsWith(href + '/')) return true;
     return false;
   }
 
@@ -217,7 +210,7 @@ export function ShellNavegacion({
         <div className="flex h-16 items-center justify-between border-b px-4">
           {!colapsado && (
             <Link
-              href="/mi-dia"
+              href="/"
               className="flex items-center gap-2.5 transition-opacity hover:opacity-90"
             >
               <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
@@ -236,7 +229,7 @@ export function ShellNavegacion({
 
           {colapsado && (
             <Link
-              href="/mi-dia"
+              href="/"
               className="mx-auto flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs"
               title="Cumbres CRM"
             >
@@ -368,7 +361,7 @@ export function ShellNavegacion({
             <Menu className="size-5" />
           </Button>
 
-          <Link href="/mi-dia" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-2xs">
               <Building2 className="size-4" />
             </div>
@@ -396,7 +389,7 @@ export function ShellNavegacion({
           <div className="relative flex w-4/5 max-w-xs flex-1 flex-col bg-card border-r shadow-xl">
             <div className="flex h-14 items-center justify-between border-b px-4">
               <Link
-                href="/mi-dia"
+                href="/"
                 onClick={() => setMenuMovilAbierto(false)}
                 className="flex items-center gap-2"
               >

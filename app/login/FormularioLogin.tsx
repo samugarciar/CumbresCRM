@@ -23,7 +23,7 @@ import {
  * (redirección abierta). Se resuelve contra el origen propio y se compara.
  */
 function destinoSeguro(siguiente: string | null): string {
-  // Sin destino pedido se va a la raíz: proxy.ts decide ahí entre Mi día y
+  // Sin destino pedido se va a la raíz: proxy.ts decide ahí entre la Bandeja y
   // la vista del celular, que es quien conoce el dispositivo.
   if (!siguiente) return '/';
   try {
