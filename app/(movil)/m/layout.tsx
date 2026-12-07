@@ -37,11 +37,15 @@ export default async function LayoutMovil({ children }: { children: React.ReactN
   // otra cosa: contactar a quienes anuncian.)
   const plataforma = process.env.PLATAFORMA_URL?.replace(/\/$/, '');
   const subirInmueble = plataforma ? `${plataforma}/inmuebles?action=captar` : null;
+  // Inventarios también vive en la plataforma (/inventarios): el acta, las
+  // fotos y la firma biométrica del inquilino. Los asesores ya entran y ven
+  // los inventarios de sus inmuebles.
+  const inventarios = plataforma ? `${plataforma}/inventarios` : null;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background">
       <div className="flex flex-1 flex-col pb-24">{children}</div>
-      <NavMovil pendientes={pendientes} subirInmueble={subirInmueble} />
+      <NavMovil pendientes={pendientes} subirInmueble={subirInmueble} inventarios={inventarios} />
     </div>
   );
 }

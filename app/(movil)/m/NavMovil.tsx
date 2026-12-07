@@ -2,22 +2,28 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CalendarCheck, HousePlus, TrendingUp } from 'lucide-react';
+import { CalendarCheck, ClipboardList, HousePlus, LifeBuoy, TrendingUp } from 'lucide-react';
+import { enlaceAyuda } from '@/lib/movil';
 
-/** Las pestañas de abajo. «Subir inmueble» abre la plataforma, por eso es un <a>. */
+/**
+ * Las pestañas de abajo. «Subir inmueble» e «Inventarios» abren la
+ * plataforma y «Ayuda» abre WhatsApp, por eso son <a> y no <Link>.
+ */
 export function NavMovil({
   pendientes,
   subirInmueble,
+  inventarios,
 }: {
   pendientes: number;
   subirInmueble: string | null;
+  inventarios: string | null;
 }) {
   const ruta = usePathname();
   const enVisitas = ruta.startsWith('/m/visitas');
   const enSeguimiento = ruta.startsWith('/m/seguimiento') || ruta.startsWith('/m/persona');
 
   const base =
-    'flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold outline-none focus-visible:bg-accent';
+    'flex min-h-16 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 text-center text-[11px] leading-tight font-semibold outline-none focus-visible:bg-accent';
 
   return (
     <nav
@@ -55,6 +61,22 @@ export function NavMovil({
             Subir inmueble
           </a>
         )}
+        {inventarios && (
+          <a href={inventarios} className={`${base} text-muted-foreground`}>
+            <ClipboardList className="size-[22px]" aria-hidden="true" />
+            Inventarios
+          </a>
+        )}
+        <a
+          href={enlaceAyuda()}
+          target="_blank"
+          rel="noreferrer"
+          className={`${base} text-muted-foreground`}
+        >
+          <LifeBuoy className="size-[22px]" aria-hidden="true" />
+          Ayuda
+          <span className="sr-only"> por WhatsApp</span>
+        </a>
       </div>
     </nav>
   );

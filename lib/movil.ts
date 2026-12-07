@@ -67,3 +67,15 @@ export const MOTIVOS_PERDIDA = [
   { codigo: 'no_responde', texto: 'No responde' },
   { codigo: 'otro', texto: 'Otro' },
 ] as const;
+
+/**
+ * El botón «Ayuda» de la vista móvil abre un chat de WhatsApp con el número
+ * que Samuel pidió para soporte (7 dic 2026). Si cambia quién da soporte, se
+ * cambia aquí.
+ */
+const WHATSAPP_AYUDA = '573052352527';
+
+export function enlaceAyuda(): string {
+  const texto = 'Hola, necesito ayuda con la app de Cumbres.';
+  return `https://wa.me/${WHATSAPP_AYUDA}?text=${encodeURIComponent(texto)}`;
+}
