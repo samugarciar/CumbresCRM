@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { preconnect } from 'react-dom';
 import { createClient } from '@/lib/supabase/server';
 import { NavMovil } from './NavMovil';
 
@@ -41,6 +42,10 @@ export default async function LayoutMovil({ children }: { children: React.ReactN
   // fotos y la firma biométrica del inquilino. Los asesores ya entran y ven
   // los inventarios de sus inmuebles.
   const inventarios = plataforma ? `${plataforma}/inventarios` : null;
+
+  // La plataforma es otro dominio: abrir la conexión (DNS + TLS) apenas carga
+  // /m, para que el toque en «Subir inmueble» o «Inventarios» no la pague.
+  if (plataforma) preconnect(plataforma);
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background">

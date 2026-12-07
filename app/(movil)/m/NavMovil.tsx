@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { CalendarCheck, ClipboardList, HousePlus, LifeBuoy, TrendingUp } from 'lucide-react';
+import { CalendarCheck, ClipboardList, HousePlus, LifeBuoy, Loader2, TrendingUp } from 'lucide-react';
 import { enlaceAyuda } from '@/lib/movil';
 
 /**
@@ -19,6 +20,16 @@ export function NavMovil({
   inventarios: string | null;
 }) {
   const ruta = usePathname();
+  // Subir inmueble e Inventarios abren OTRA app (la plataforma): es una carga
+  // completa y tarda. Al tocar, el ícono pasa a «Abriendo…» de inmediato para
+  // que se sepa que sí respondió. Al volver con «atrás» el navegador puede
+  // restaurar esta página tal cual (bfcache): pageshow lo deja como estaba.
+  const [abriendo, setAbriendo] = useState<string | null>(null);
+  useEffect(() => {
+    const limpiar = () => setAbriendo(null);
+    window.addEventListener('pageshow', limpiar);
+    return () => window.removeEventListener('pageshow', limpiar);
+  }, []);
   const enVisitas = ruta.startsWith('/m/visitas');
   const enSeguimiento = ruta.startsWith('/m/seguimiento') || ruta.startsWith('/m/persona');
 
@@ -56,15 +67,33 @@ export function NavMovil({
           Seguimiento
         </Link>
         {subirInmueble && (
-          <a href={subirInmueble} className={`${base} text-muted-foreground`}>
-            <HousePlus className="size-[22px]" aria-hidden="true" />
-            Subir inmueble
+          <a
+            href={subirInmueble}
+            onClick={() => setAbriendo('inmueble')}
+            aria-busy={abriendo === 'inmueble' || undefined}
+            className={`${base} ${abriendo === 'inmueble' ? 'text-primary' : 'text-muted-foreground'}`}
+          >
+            {abriendo === 'inmueble' ? (
+              <Loader2 className="size-[22px] animate-spin" aria-hidden="true" />
+            ) : (
+              <HousePlus className="size-[22px]" aria-hidden="true" />
+            )}
+            {abriendo === 'inmueble' ? 'Abriendo…' : 'Subir inmueble'}
           </a>
         )}
         {inventarios && (
-          <a href={inventarios} className={`${base} text-muted-foreground`}>
-            <ClipboardList className="size-[22px]" aria-hidden="true" />
-            Inventarios
+          <a
+            href={inventarios}
+            onClick={() => setAbriendo('inventarios')}
+            aria-busy={abriendo === 'inventarios' || undefined}
+            className={`${base} ${abriendo === 'inventarios' ? 'text-primary' : 'text-muted-foreground'}`}
+          >
+            {abriendo === 'inventarios' ? (
+              <Loader2 className="size-[22px] animate-spin" aria-hidden="true" />
+            ) : (
+              <ClipboardList className="size-[22px]" aria-hidden="true" />
+            )}
+            {abriendo === 'inventarios' ? 'Abriendo…' : 'Inventarios'}
           </a>
         )}
         <a
