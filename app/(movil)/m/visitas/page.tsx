@@ -15,6 +15,7 @@ export default async function PaginaVisitas() {
 
   const hoy = diaBogota(0);
   const ayer = diaBogota(-1);
+  const antier = diaBogota(-2);
   const manana = diaBogota(1);
 
   // La RLS de la plataforma ya limita a una asesora a las citas de sus
@@ -27,7 +28,9 @@ export default async function PaginaVisitas() {
       'id, fecha, hora_inicio, estado, confirmada_at, cliente_nombre, telefono_e164, inmueble_titulo, inmueble_barrio, inmueble_ciudad, oportunidad_id, oportunidad_etapa, oportunidad_estado'
     )
     .eq('asesor_id', user.id)
-    .gte('fecha', diaBogota(-7))
+    // Solo de antier para acá: lo más viejo ya no se marca aquí, para que
+    // la pantalla no se llene.
+    .gte('fecha', antier)
     .lte('fecha', manana)
     .neq('estado', 'cancelada')
     .order('fecha')
@@ -40,8 +43,7 @@ export default async function PaginaVisitas() {
   }
 
   const visitas: (Visita & { fecha: string })[] = (data ?? [])
-    // De antes de ayer solo interesa lo que sigue sin marcar.
-    .filter((v) => v.fecha && (v.fecha >= ayer || v.estado === 'agendada'))
+    .filter((v) => v.fecha)
     .map((v) => {
       const avanzo =
         v.oportunidad_estado === 'ganada' ||
@@ -64,7 +66,7 @@ export default async function PaginaVisitas() {
     });
 
   const grupos = [
-    { titulo: 'Días anteriores', de: (f: string) => f < ayer },
+    { titulo: 'Antier', de: (f: string) => f === antier },
     { titulo: 'Ayer', de: (f: string) => f === ayer },
     { titulo: 'Hoy', de: (f: string) => f === hoy },
     { titulo: 'Mañana', de: (f: string) => f === manana },
@@ -94,7 +96,7 @@ export default async function PaginaVisitas() {
       <main className="flex flex-col gap-6 px-4 pb-5 pt-1">
         {grupos.length === 0 && (
           <p className="rounded-xl border border-dashed border-muted-foreground/60 p-4 text-sm text-muted-foreground">
-            No tienes visitas entre ayer y mañana. Cuando el agente o la administradora te agenden
+            No tienes visitas entre antier y mañana. Cuando el agente o la administradora te agenden
             una, aparece aquí.
           </p>
         )}
@@ -116,7 +118,7 @@ export default async function PaginaVisitas() {
                 <TarjetaVisita
                   key={v.id}
                   visita={v}
-                  dia={g.titulo === 'Días anteriores' ? fechaCorta(v.fecha) : null}
+                  dia={g.titulo === 'Antier' ? fechaCorta(v.fecha) : null}
                 />
               ))}
             </section>
