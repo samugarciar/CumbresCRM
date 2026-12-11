@@ -21,7 +21,6 @@ distinto esquema.
 | 1-B | Eventos, actividades, identidades, triggers de proyección y backfill | ✅ hecho |
 | 1-C | Lista de contactos y ficha con timeline | ✅ hecho |
 | 2 | Pipeline comercial y kanban | ⏳ siguiente |
-| 2 | Pipeline comercial y kanban | pendiente |
 | 3 | Requerimientos y matching contra el catálogo | pendiente |
 | 4 | Tareas y "Mi día" | pendiente |
 | 5 | Canal propio de WhatsApp — salida de Kommo | pendiente |
@@ -75,15 +74,13 @@ desarrollo diario no debería poder tocar datos de clientes por accidente.
 
 #### Entrar en staging
 
-Todas las contraseñas se sustituyeron por `staging1234`, así que ninguna
-credencial real sirve ahí:
+Las contraseñas de la copia se sustituyeron, así que ninguna credencial de
+producción sirve ahí. Los usuarios y la contraseña de staging no se publican
+aquí: pídelos al administrador del proyecto.
 
-- `arrendamientos.cumbres@gmail.com` — admin, ve los 1.233 contactos
-- `juansmg@inmobiliaria-cumbres.com` — asesor
-
-> ⚠️ `samugarciaro@outlook.com` existe en Auth pero **no tiene perfil en
-> `public.usuarios`**, así que la RLS no le deja ver nada. Pasa igual en
-> producción: hace falta crearle el perfil antes de desplegar.
+> ⚠️ Un usuario que existe en Auth pero **no tiene perfil en
+> `public.usuarios`** entra y no ve nada: la RLS lo filtra todo. Antes de
+> desplegar, verifica que cada usuario que vaya a usar el CRM tenga su perfil.
 
 ## Al desplegar a producción
 
